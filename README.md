@@ -1,67 +1,97 @@
 # Student Portal Dashboard
 
-A premium-feeling student dashboard built for the frontend intern assignment using Next.js App Router, Supabase, Tailwind CSS, and Framer Motion.
+This project was created as part of a frontend internship assignment.
 
-## Stack
+The goal was to build a responsive student dashboard with a modern UI and integrate dynamic data using Supabase.
 
-- Next.js 15 with App Router
-- TypeScript
-- Tailwind CSS 4
-- Framer Motion
-- Supabase
-- Lucide React
+## Technologies Used
 
-## Architecture choices
+* Next.js (App Router)
+* TypeScript
+* Tailwind CSS
+* Framer Motion
+* Supabase
+* Lucide React
 
-- Server data fetching lives in [`lib/supabase/queries.ts`](/C:/Users/chall/OneDrive/Documents/student%20portal%20internship/lib/supabase/queries.ts) and is called directly from the server route in [`app/dashboard/page.tsx`](/C:/Users/chall/OneDrive/Documents/student%20portal%20internship/app/dashboard/page.tsx).
-- The dashboard UI is split into reusable semantic sections for the sidebar, hero tile, course cards, activity tile, mobile nav, and skeleton states.
-- Framer Motion is isolated to client components so the data layer stays server-rendered.
-- Hover effects and entrance animations rely on `transform` and `opacity` to avoid layout shifts.
+## Features
 
-## Local setup
+* Responsive dashboard design
+* Sidebar navigation
+* Mobile bottom navigation
+* Hero section with student information
+* Course cards with dynamic data
+* Activity section
+* Loading and error states
+* Simple animations
 
-1. Install dependencies:
+## Project Structure
+
+* `app/` → application pages and routes
+* `components/` → reusable UI components
+* `lib/supabase/` → Supabase connection and queries
+* `types/` → TypeScript types
+
+## How to Run the Project
+
+### 1. Install dependencies
 
 ```bash
 npm install
 ```
 
-2. Copy `.env.example` to `.env.local` and add your Supabase values:
+### 2. Create `.env.local`
+
+Add these variables:
 
 ```env
-NEXT_PUBLIC_SUPABASE_URL=your-project-url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+NEXT_PUBLIC_SUPABASE_URL=your_project_url
+
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
 ```
 
-3. Create and seed the `courses` table:
+### 3. Create the courses table in Supabase
 
 ```sql
-create extension if not exists pgcrypto;
-
-create table if not exists public.courses (
+create table courses (
   id uuid primary key default gen_random_uuid(),
   title text not null,
-  progress integer not null check (progress >= 0 and progress <= 100),
+  progress integer not null,
   icon_name text not null,
-  created_at timestamp with time zone default now()
+  created_at timestamp default now()
 );
-
-insert into public.courses (title, progress, icon_name)
-values
-  ('Advanced React Patterns', 75, 'Atom'),
-  ('System Design', 60, 'Network'),
-  ('Next.js Mastery', 90, 'Globe'),
-  ('Database Engineering', 45, 'Database');
 ```
 
-4. Start the app:
+### 4. Add sample data
+
+```sql
+insert into courses
+(title, progress, icon_name)
+
+values
+
+('Advanced React Patterns',75,'Code'),
+
+('Next JS Fundamentals',60,'BookOpen'),
+
+('UI Animation Mastery',85,'Sparkles'),
+
+('Database Basics',40,'Database');
+```
+
+### 5. Run the project
 
 ```bash
 npm run dev
 ```
 
+Open:
+
+```text
+http://localhost:3000
+```
+
 ## Notes
 
-- If you enable Row Level Security, add a `SELECT` policy for public reads or replace the anon key setup with a server-only secret strategy.
-- The activity tile is intentionally mocked because only course data is required from Supabase in the brief.
-- The root route redirects to `/dashboard` for a clean assignment entry point.
+* The dashboard is mobile responsive.
+* Supabase is used for storing course data.
+* The homepage redirects to `/dashboard`.
