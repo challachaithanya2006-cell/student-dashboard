@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050816;
+  --foreground: #e5eefc;
+  --panel: rgba(9, 14, 31, 0.82);
+  --panel-strong: rgba(13, 19, 40, 0.98);
+  --border: rgba(158, 181, 255, 0.14);
+  --muted: #93a4c8;
+  --accent: #68e1fd;
+  --accent-strong: #8b5cf6;
+  --success: #35f0b3;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-space-grotesk);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), sans-serif;
+  background-image:
+    radial-gradient(circle at top, rgba(104, 225, 253, 0.16), transparent 28%),
+    radial-gradient(circle at 80% 18%, rgba(139, 92, 246, 0.18), transparent 24%),
+    linear-gradient(180deg, #040611 0%, #060a19 35%, #040611 100%);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 22px 60px rgba(2, 6, 23, 0.44);
+}
+
+.panel-strong {
+  background: var(--panel-strong);
+}
+
+.mesh-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.mesh-bg::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(104, 225, 253, 0.16), transparent 30%),
+    radial-gradient(circle at 75% 30%, rgba(139, 92, 246, 0.14), transparent 34%),
+    radial-gradient(circle at 50% 80%, rgba(53, 240, 179, 0.12), transparent 28%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.mesh-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0.24;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.content-layer {
+  position: relative;
+  z-index: 1;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
